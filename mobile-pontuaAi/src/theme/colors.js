@@ -25,7 +25,7 @@ export const lightColors = {
 
 export const darkColors = {
   background: '#0d0d0d',
-  primary: '#419c96',
+  primary: '#2f706c',
   secondary: '#359e97',
   tertiary: '#45b86e',
   success: '#4CAF50',

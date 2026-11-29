@@ -3,27 +3,31 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { lightColors, darkColors } from '../theme/colors';
 
 const ThemeContext = createContext();
+let cachedTheme = 'light';
+let themeChanged = false;
 
 export function ThemeProvider({ children }) {
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(cachedTheme === 'dark');
 
   useEffect(() => {
+    async function loadTheme() {
+      try {
+        const saved = await AsyncStorage.getItem('theme');
+        if (saved && !themeChanged) {
+          cachedTheme = saved;
+          setIsDark(saved === 'dark');
+        }
+      } catch {}
+    }
     loadTheme();
   }, []);
 
-  async function loadTheme() {
-    try {
-      const saved = await AsyncStorage.getItem('theme');
-      if (saved === 'dark') setIsDark(true);
-    } catch {}
-  }
-
-  async function toggleTheme() {
+  function toggleTheme() {
     const next = !isDark;
+    cachedTheme = next ? 'dark' : 'light';
+    themeChanged = true;
     setIsDark(next);
-    try {
-      await AsyncStorage.setItem('theme', next ? 'dark' : 'light');
-    } catch {}
+    AsyncStorage.setItem('theme', cachedTheme).catch(() => {});
   }
 
   const colors = isDark ? darkColors : lightColors;

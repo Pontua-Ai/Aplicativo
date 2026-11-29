@@ -54,7 +54,7 @@ export default function DocProfScreen({ navigation }) {
 
         {INFO_CARDS.map((card, i) => (
           <View key={i} style={[styles.infoCard, { backgroundColor: colors.cardBg, borderColor: colors.borderColor }]}>
-            <Text style={{ fontSize: 36, marginBottom: 12 }}>{card.icon}</Text>
+            <Text style={{ fontSize: 36, marginBottom: 12 }}>{React.cloneElement(card.icon, { color: colors.primary })}</Text>
             <Text style={[styles.cardTitle, { color: colors.textPrimary }]}>{card.title}</Text>
             <Text style={[styles.cardDesc, { color: colors.textGray }]}>{card.desc}</Text>
           </View>

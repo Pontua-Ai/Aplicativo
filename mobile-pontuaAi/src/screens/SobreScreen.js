@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import {
   View, Text, ScrollView, StyleSheet, TouchableOpacity,
-  Image, Dimensions, Animated, Linking
+  Image, Dimensions, Animated, Linking, StatusBar
 } from 'react-native';
 import { useTheme } from '../contexts/ThemeContext';
 import { useAuth } from '../contexts/AuthContext';
@@ -37,7 +37,7 @@ export default function SobreScreen({ navigation }) {
     <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>
       {/* Header */}
       <View style={[styles.header, { backgroundColor: colors.cardBg, borderBottomColor: colors.borderColor }]}>
-        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
           <TouchableOpacity
             style={styles.headerBtn}
             onPress={() => navigation.navigate('Inicio')}
@@ -48,7 +48,7 @@ export default function SobreScreen({ navigation }) {
             style={styles.headerBtn}
             onPress={() => navigation.navigate('Cadastro')}
           >
-            <Text style={{ color: colors.primary, fontWeight: '600', fontSize: 14 }}>Cadastrar</Text>
+            <Text style={[styles.headerBtnText, { color: colors.primary, fontWeight: '600' }]}>Cadastrar</Text>
           </TouchableOpacity>
           <Text style={[styles.headerBtnActive, { color: colors.primary }]}>Sobre</Text>
         </View>
@@ -69,10 +69,10 @@ export default function SobreScreen({ navigation }) {
           </Text>
           <View style={styles.heroButtons}>
             <TouchableOpacity
-              style={styles.btnPrimary}
+              style={[styles.btnPrimary, { backgroundColor: colors.textSecondary }]}
               onPress={() => navigation.navigate('Cadastro')}
             >
-              <Text style={styles.btnPrimaryText}>Começar agora</Text>
+              <Text style={[styles.btnPrimaryText, { color: colors.primary }]}>Começar agora</Text>
             </TouchableOpacity>
             <TouchableOpacity
               style={[styles.btnSecondary, { borderColor: colors.textSecondary }]}
@@ -154,9 +154,9 @@ export default function SobreScreen({ navigation }) {
         </Text>
         <View style={styles.objectivesGrid}>
           {[
-            { icon: <SimpleLineIcons name="graduation" size={40} color="black" />, title: 'Ampliar o acesso ao ensino de qualidade', desc: 'Democratizar o acesso a ferramentas de correção de redações com IA.' },
-            { icon: <Ionicons name="person-outline" size={40} color="black" />, title: 'Ajudar estudantes em sua jornada', desc: 'Acompanhar cada etapa do aprendizado com métricas claras e relatórios personalizados.' },
-            { icon: <Octicons name="law" size={40} color="black" />, title: 'Uniformizar a qualidade do ensino', desc: 'Oferecer critérios de avaliação padronizados com base nas competências exigidas.' },
+            { icon: <SimpleLineIcons name="graduation" size={40} color={colors.primary} />, title: 'Ampliar o acesso ao ensino de qualidade', desc: 'Democratizar o acesso a ferramentas de correção de redações com IA.' },
+            { icon: <Ionicons name="person-outline" size={40} color={colors.primary} />, title: 'Ajudar estudantes em sua jornada', desc: 'Acompanhar cada etapa do aprendizado com métricas claras e relatórios personalizados.' },
+            { icon: <Octicons name="law" size={40} color={colors.primary} />, title: 'Uniformizar a qualidade do ensino', desc: 'Oferecer critérios de avaliação padronizados com base nas competências exigidas.' },
           ].map((obj, i) => (
             <View key={i} style={[styles.objectiveCard, { backgroundColor: colors.cardBg, borderColor: colors.borderColor }]}>
               <Text style={{ fontSize: 32, marginBottom: 10 }}>{obj.icon}</Text>
@@ -182,7 +182,7 @@ export default function SobreScreen({ navigation }) {
         >
           {features.map((f, i) => (
             <View key={i} style={[styles.featureCard, { width: width * 0.8, backgroundColor: colors.cardBg, borderColor: colors.borderColor }]}>
-              <Text style={{ fontSize: 48, marginBottom: 15 }}>{f.icon}</Text>
+              <Text style={{ fontSize: 48, marginBottom: 15 }}>{React.cloneElement(f.icon, { color: colors.primary })}</Text>
               <Text style={[styles.featureTitle, { color: colors.textPrimary }]}>{f.title}</Text>
               <Text style={[styles.featureDesc, { color: colors.textGray }]}>{f.desc}</Text>
             </View>
@@ -236,11 +236,14 @@ const styles = StyleSheet.create({
   container: { flex: 1 },
   header: {
     flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
-    paddingHorizontal: 16, paddingVertical: 12, borderBottomWidth: 1,
+    paddingHorizontal: 16,
+    paddingTop: (StatusBar.currentHeight || 0) + 16,
+    paddingBottom: 16,
+    borderBottomWidth: 1,
   },
-  headerBtn: { marginRight: 16, paddingVertical: 4 },
-  headerBtnText: { fontSize: 14 },
-  headerBtnActive: { fontSize: 14, fontWeight: 'bold', marginLeft: 8 },
+  headerBtn: { paddingHorizontal: 12, paddingVertical: 8 },
+  headerBtnText: { fontSize: 16, fontWeight: '600' },
+  headerBtnActive: { fontSize: 16, fontWeight: 'bold' },
   themeBtn: { padding: 8 },
   hero: { padding: 24, paddingTop: 40, paddingBottom: 40 },
   heroContent: { alignItems: 'center' },
@@ -252,15 +255,15 @@ const styles = StyleSheet.create({
   heroDesc: { color: 'rgba(255,255,255,0.85)', textAlign: 'center', lineHeight: 22, marginBottom: 20 },
   heroButtons: { flexDirection: 'row', gap: 12 },
   btnPrimary: {
-    backgroundColor: '#fff', paddingHorizontal: 24, paddingVertical: 12,
+    paddingHorizontal: 24, paddingVertical: 12,
     borderRadius: 25, elevation: 3,
   },
-  btnPrimaryText: { color: '#0B9395', fontWeight: 'bold' },
+  btnPrimaryText: { fontWeight: 'bold' },
   btnSecondary: {
     paddingHorizontal: 24, paddingVertical: 12, borderRadius: 25,
     borderWidth: 1.5,
   },
-  section: { padding: 20 },
+  section: { padding: 20, paddingBottom: 60 },
   aboutRow: { flexDirection: 'row', alignItems: 'center', gap: 16 },
   aboutImg: { width: 120, height: 160 },
   aboutText: { flex: 1 },

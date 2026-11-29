@@ -124,7 +124,7 @@ export default function InicioScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   container: { flexGrow: 1, padding: 20 },
-  header: { flexDirection: 'row', justifyContent: 'flex-end', paddingBottom: 12, borderBottomWidth: 1, marginBottom: 20 },
+  header: { flexDirection: 'row', justifyContent: 'flex-end', paddingBottom: 12, borderBottomWidth: 1, marginBottom: 100 },
   logoSection: { alignItems: 'center', marginBottom: 30 },
   logo: { width: 180, height: 60 },
   slogan: { fontSize: 14, marginTop: 10, textAlign: 'center' },

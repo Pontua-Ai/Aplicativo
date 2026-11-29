@@ -32,7 +32,7 @@ export default function ProvaScreen({ navigation }) {
             style={[styles.provaCard, { backgroundColor: colors.cardBg, borderColor: colors.borderColor }]}
             onPress={() => navigation.navigate('Perguntas', { provaType: pt.type })}
           >
-            <Text style={{ fontSize: 32, marginBottom: 8 }}>{pt.icon}</Text>
+            <Text style={{ fontSize: 32, marginBottom: 8 }}>{React.cloneElement(pt.icon, { color: colors.primary })}</Text>
             <Text style={[styles.provaTitle, { color: colors.textPrimary }]}>{pt.title}</Text>
             <Text style={[styles.provaDesc, { color: colors.textGray }]}>{pt.desc}</Text>
           </TouchableOpacity>

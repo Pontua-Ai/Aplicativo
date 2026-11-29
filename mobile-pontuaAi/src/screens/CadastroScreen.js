@@ -63,10 +63,10 @@ export default function CadastroScreen({ navigation }) {
       <ScrollView contentContainerStyle={styles.container}>
         <View style={[styles.header, { borderBottomColor: colors.borderColor }]}>
           <TouchableOpacity onPress={() => navigation.goBack()}>
-            <Text style={{ color: colors.primary, fontSize: 16 }}>Voltar</Text>
+            <Text style={{ color: colors.primary, fontSize: 20, marginTop: 20 }}>Voltar</Text>
           </TouchableOpacity>
           <TouchableOpacity onPress={toggleTheme}>
-            <Text style={{ fontSize: 20 }}>{isDark ? <Fontisto name="day-sunny" size={24} color="white" />: <Ionicons name="moon-outline" size={24} color="black" />}</Text>
+            <Text style={{ fontSize: 20,marginTop: 20 }}>{isDark ? <Fontisto name="day-sunny" size={24} color="white" />: <Ionicons name="moon-outline" size={24} color="black" />}</Text>
           </TouchableOpacity>
         </View>
 
@@ -175,7 +175,7 @@ export default function CadastroScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   container: { flexGrow: 1, padding: 20 },
-  header: { flexDirection: 'row', justifyContent: 'space-between', paddingBottom: 12, borderBottomWidth: 1, marginBottom: 20 },
+  header: { flexDirection: 'row', justifyContent: 'space-between', paddingBottom: 12, borderBottomWidth: 1, marginBottom: 50 },
   logoSection: { alignItems: 'center', marginBottom: 10 },
   logo: { width: 150, height: 50 },
   formCard: { padding: 24, borderRadius: 16, elevation: 4 },
