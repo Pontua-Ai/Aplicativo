@@ -1,8 +1,6 @@
 # PontuaAi — Aplicativo Mobile
 
-Versão mobile do site PontuaAi, um app educacional para alunos e professores de
-escolas técnicas (CPS). Feito com React Native e Expo, com autenticação e
-dados no Supabase e correção de redação por IA via OpenRouter.
+Versão mobile do site PontuaAi, um app educacional para alunos e professores. Feito com React Native e Expo, com autenticação e dados no Supabase e correção de redação por IA via OpenRouter.
 
 ## Funcionalidades
 
