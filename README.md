@@ -17,12 +17,11 @@ dados no Supabase e correção de redação por IA via OpenRouter.
 ## Tecnologias
 
 
-| Expo | ~58 (Expo SDK 58) |
-| React / React Native | 19 / 0.88 |
-| Navegação | React Navigation (native-stack, bottom-tabs) |
-| Backend | Supabase (`@supabase/supabase-js`) |
-| IA | OpenRouter (`openrouter.ai/api/v1`) |
-| Armazenamento local | AsyncStorage |
+Expo | ~58 (Expo SDK 58) |
+React / React Native | 19 / 0.88 |
+Navegação | React Navigation (native-stack, bottom-tabs) |
+Backend | Supabase (`@supabase/supabase-js`) |
+IA | OpenRouter (`openrouter.ai/api/v1`) |
 
 O projeto fica na pasta `mobile-pontuaAi/`. Rode todos os comandos dentro dela.
 
