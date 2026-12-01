@@ -37,17 +37,10 @@ O projeto fica na pasta `mobile-pontuaAi/`. Rode todos os comandos dentro dela.
 cd mobile-pontuaAi
 npm install
 npm start
-#ou no lugar de npm start npx expo start --tunnel
+#ou no lugar de npm start 'npx expo start --tunnel ' onde é necessario que a maquina e o dispositivo móvel estejam na mesma rede de internet
 ```
 
-Depois escaneie o QR Code com o Expo Go. Outros atalhos:
-```bash
-npm run android   # emulador Android
-npm run ios       # simulador iOS (macOS)
-npm run web       # navegador
-# ou, se a rede bloquear a conexão local:
-.\start-tunnel.ps1   # equivale a: npx expo start --tunnel
-```
+Depois escaneie o QR Code com o Expo Go.
 
 ## Segurança
 
